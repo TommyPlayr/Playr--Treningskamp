@@ -10,7 +10,10 @@ async function load() {
     return;
   }
   try {
-    const url = new URL("https://fxkcxtpxrmgzurdopqvc.supabase.co/functions/v1/cup-day");
+    const testPage = /^\/min-cupdag-test\/?$/.test(location.pathname);
+    const url = testPage
+      ? new URL("/api/min-cupdag-test", location.origin)
+      : new URL("https://fxkcxtpxrmgzurdopqvc.supabase.co/functions/v1/cup-day");
     url.searchParams.set("lag", token);
     const response = await fetch(url, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
     if (response.status === 404) { status.textContent = "Kampoppsettet er ikke tilgjengelig for denne laglenken."; return; }
