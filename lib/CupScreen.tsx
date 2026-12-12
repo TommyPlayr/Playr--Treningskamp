@@ -995,7 +995,7 @@ const makeStyles = (theme: CupTheme, light: boolean) => StyleSheet.create({
   cupBrand: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5 },
   cupWordmark: { flexDirection: "row", alignItems: "center", flexShrink: 1, minWidth: 0 },
   cupMark: { width: 31, height: 31 },
-  cupWordmarkText: { flexShrink: 1, minWidth: 0, marginLeft: -3, fontSize: 24, lineHeight: 30,
+  cupWordmarkText: { flexShrink: 1, minWidth: 0, marginLeft: -5, fontSize: 24, lineHeight: 30,
     fontWeight: "700", color: theme.text },
   headerMascot: { width: 54, height: 76, flexShrink: 0 },
   narrowMascot: { width: 37, height: 62 },

@@ -36,7 +36,7 @@ export function cupPdfHtml(doc: CupPdf) {
       display: flex; justify-content: space-evenly; align-items: center; gap: 8pt; }
     .wordmark { display: flex; align-items: center; font-size: 26pt; font-weight: bold; white-space: nowrap; }
     .mascot { height: 90pt; width: auto; max-width: 20%; object-fit: contain; }
-    .mark { width: 29pt; height: 29pt; object-fit: contain; }
+    .mark { width: 29pt; height: 29pt; margin-right: -4.5pt; object-fit: contain; }
     .event { color: #40564a; padding: 5pt 0; }
     h1 { font-size: 22pt; line-height: 1.15; margin: 6pt 0 0; }
     h2 { font-size: 12pt; margin: 0 0 5pt; break-after: avoid; page-break-after: avoid; }

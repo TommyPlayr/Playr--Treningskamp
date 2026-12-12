@@ -23,15 +23,16 @@ async function load() {
     put("address", data.address);
     const list = document.getElementById("matches");
     for (const match of data.matches) {
-      const row = document.createElement("li");
-      const opponent = document.createElement("strong");
-      opponent.textContent = "Mot " + match.opponent;
-      const detail = document.createElement("div");
+      const row = document.createElement("tr");
       const pitch = /^(3|5|7)er-0?([1-8])$/.exec(match.pitch);
       const label = pitch ? pitch[1] + "-er bane " + pitch[2] : match.pitch;
-      detail.className = "muted";
-      detail.textContent = [format.format(new Date(match.startsAt)), label, match.sponsor].filter(Boolean).join(" · ");
-      row.append(opponent, detail);
+      for (const value of [
+        format.format(new Date(match.startsAt)), match.opponent, [label, match.sponsor].filter(Boolean).join(" · ")
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
       list.append(row);
     }
     let map;

@@ -7482,7 +7482,7 @@ function createStyles(colors: typeof lightColors) {
     fontWeight: "700",
     letterSpacing: 0,
     lineHeight: 50,
-    marginLeft: -6
+    marginLeft: -11
   },
   loadingText: {
     color: colors.greenDark,
@@ -7990,11 +7990,12 @@ function createStyles(colors: typeof lightColors) {
     fontWeight: "700",
     letterSpacing: 0,
     lineHeight: 50,
-    marginLeft: -6
+    marginLeft: -9
   },
   playrWordmarkTextLarge: {
     fontSize: 46,
-    lineHeight: 54
+    lineHeight: 54,
+    marginLeft: -10
   },
   heroTitle: {
     color: colors.greenDark,
