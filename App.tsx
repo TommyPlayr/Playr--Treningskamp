@@ -36,6 +36,9 @@ import * as Notifications from "expo-notifications";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
 
+import CupScreen from "./lib/CupScreen";
+import { cupIdFromUrl } from "./lib/cup-link";
+
 const playrMarkWhiteGreen = require("./assets/playr-mark-white-green.png");
 const playrMarkBlackGreen = require("./assets/playr-mark-black-green.png");
 const EXPO_PROJECT_ID = "4d8e55d1-1918-436c-8afd-bba8630461e4";
@@ -120,7 +123,7 @@ function useKeyboardHeight() {
 }
 
 type Sport = "Fotball" | "Handball";
-type Tab = "home" | "matches" | "inbox" | "mine";
+type Tab = "home" | "matches" | "cup" | "inbox" | "mine";
 type TabBadges = Partial<Record<Tab, number>>;
 type MatchStatus = "ledig" | "avtalt";
 type RequestStatus = "venter" | "godkjent" | "avslatt";
@@ -908,6 +911,8 @@ function PlayrApp({
   const [inviteFeedback, setInviteFeedback] = useState<string | null>(null);
   const [isSendingInvite, setIsSendingInvite] = useState(false);
   const [pendingInviteToken, setPendingInviteToken] = useState(getInviteTokenFromCurrentLocation);
+  const [pendingCupId, setPendingCupId] = useState("");
+  const clearCupLink = useCallback(() => setPendingCupId(""), []);
   const [externalInvitation, setExternalInvitation] = useState<ExternalMatchInvitation | null>(null);
   const [externalInvitationVisible, setExternalInvitationVisible] = useState(false);
   const [externalInvitationFeedback, setExternalInvitationFeedback] = useState<string | null>(null);
@@ -973,8 +978,16 @@ function PlayrApp({
   }, []);
 
   useEffect(() => {
+    const openCupLink = (url?: string | null) => {
+      const id = cupIdFromUrl(url);
+      if (!id) return;
+      setPendingCupId(id);
+      setActiveTab("cup");
+    };
+    if (Platform.OS === "web") openCupLink(window.location.href);
     Linking.getInitialURL()
       .then((url) => {
+        openCupLink(url);
         const token = getInviteTokenFromUrl(url);
         if (token) {
           setPendingInviteToken(token);
@@ -983,6 +996,7 @@ function PlayrApp({
       .catch(() => undefined);
 
     const subscription = Linking.addEventListener("url", ({ url }) => {
+      openCupLink(url);
       const token = getInviteTokenFromUrl(url);
       if (token) {
         setPendingInviteToken(token);
@@ -3018,6 +3032,11 @@ function PlayrApp({
   };
 
   const renderContent = () => {
+    if (activeTab === "cup") {
+      return <CupScreen teams={teamProfiles} activeTeam={currentProfile} demo={process.env.EXPO_PUBLIC_PLAYR_DEMO === "1"}
+        linkedCupId={pendingCupId} onCupLinkHandled={clearCupLink} theme={colors} light={themeMode === "light"} />;
+    }
+
     if (activeTab === "home") {
       return (
         <HomeScreen
@@ -3170,7 +3189,7 @@ function PlayrApp({
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="light" />
       <View style={styles.app}>
-        <Header
+        {activeTab !== "cup" ? <Header
           title={getTabTitle(activeTab)}
           profile={currentProfile}
           profiles={teamProfiles}
@@ -3182,7 +3201,7 @@ function PlayrApp({
           }}
           showHomeLogo={activeTab === "home" && homeHeaderLogoVisible}
           showHomeVision={activeTab === "home"}
-        />
+        /> : null}
         <View style={styles.content}>{renderContent()}</View>
         <BottomTabs
           activeTab={activeTab}
@@ -6418,6 +6437,7 @@ function BottomTabs({
   const tabs: Array<{ key: Tab; label: string; icon: keyof typeof Ionicons.glyphMap }> = [
     { key: "home", label: "Hjem", icon: "home-outline" },
     { key: "matches", label: "Ledige kamper", icon: "paper-plane-outline" },
+    { key: "cup", label: "Playr Cup", icon: "trophy-outline" },
     { key: "inbox", label: "Avtalte kamper", icon: "file-tray-outline" },
     { key: "mine", label: "Min side", icon: "person-outline" }
   ];
@@ -6932,6 +6952,9 @@ function getTabTitle(tab: Tab) {
   }
   if (tab === "inbox") {
     return "Avtalte kamper";
+  }
+  if (tab === "cup") {
+    return "Playr Cup";
   }
   return "Min side";
 }
