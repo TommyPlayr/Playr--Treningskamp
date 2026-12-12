@@ -3,6 +3,26 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/cup"
+  to = "/cup/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/cup/"
+  to = "/cup/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/min-cupdag"
+  to = "/min-cupdag/"
+  status = 301
+
+[[redirects]]
+  from = "/min-cupdag/"
+  to = "/min-cupdag/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

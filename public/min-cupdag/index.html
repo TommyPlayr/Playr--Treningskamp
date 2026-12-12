@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Min cupdag | Playr Cup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8fbf7; color: #07110b; font: 16px/1.5 Arial, sans-serif; overflow-wrap: anywhere; }
+    main { max-width: 48rem; margin: auto; padding: 20px; }
+    .brand { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center; justify-items: center; gap: 8px; padding: 14px;
+      color: #f2f8f1; background: #07110b; border-bottom: 3px solid #294332; margin-bottom: 24px; }
+    .mascot { display: block; width: auto; height: 108px; max-width: 100%; object-fit: contain; }
+    .wordmark { display: flex; align-items: center; font-size: 34px; font-weight: 700; white-space: nowrap; }
+    .wordmark img { width: 42px; height: 42px; margin-right: -7px; }
+    h1, h2, p { margin: 0 0 8px; }
+    h1 { font-size: 30px; line-height: 1.2; } h2 { font-size: 20px; }
+    .arrival { background: #eef7ef; border-left: 4px solid #2eaa4f; padding: 14px; margin: 20px 0; }
+    .muted { color: #40564a; } a { color: #126b31; font-weight: 700; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid #d4e4d8; }
+    th { background: #2eaa4f; }
+    th:last-child { width: 26%; }
+    tbody tr:nth-child(odd) { background: #eef7ef; }
+    section, footer { border-top: 1px solid #d4e4d8; margin-top: 20px; padding-top: 12px; }
+    footer { font-size: 14px; }
+    @media (max-width: 480px) {
+      main { padding: 12px; }
+      .brand { padding: 10px 8px; gap: 4px; }
+      .mascot { height: 68px; }
+      .wordmark { font-size: 24px; }
+      .wordmark img { width: 31px; height: 31px; margin-right: -5px; }
+      th, td { padding: 6px; font-size: 14px; }
+    }
+  </style>
+  <script src="/min-cupdag/day.js" defer></script>
+</head>
+<body><main>
+  <header class="brand" aria-label="Playr Cup">
+    <img class="mascot" src="/min-cupdag/trill.png" width="103" height="230" alt="">
+    <span class="wordmark"><img src="/min-cupdag/mark.png" width="95" height="95" alt="P">layr Cup</span>
+    <img class="mascot" src="/min-cupdag/triks.png" width="108" height="230" alt="">
+  </header>
+  <h1>Min cupdag</h1>
+  <p id="status" role="status">Henter kampoppsettet …</p>
+  <div id="programme" hidden>
+    <h2 id="team"></h2><p id="cup" class="muted"></p>
+    <div class="arrival"><strong>Oppmøte før første kamp</strong><div id="arrival"></div></div>
+    <section><h2 id="matches-title">Lagets kamper</h2>
+      <table aria-labelledby="matches-title">
+        <thead><tr><th scope="col">Dato og tid</th><th scope="col">Motstander</th><th scope="col">Bane</th></tr></thead>
+        <tbody id="matches"></tbody>
+      </table>
+    </section>
+    <section><h2>Bane og arena</h2><p id="address"></p><p id="map"></p></section>
+    <footer class="muted">Playr Cup | playrmatch.com</footer>
+  </div>
+</main></body></html>
